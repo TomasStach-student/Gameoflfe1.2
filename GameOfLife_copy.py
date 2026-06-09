@@ -134,11 +134,12 @@ win=tk.Tk()
 win.title("Game of Life")
 canvas=tk.Canvas(win,width=width*cell_size,height=height*cell_size)
 canvas.pack()
-button1=tk.Button(win,text="Nacitaj subor", command=open_file)
-button1.pack()
-button2=tk.Button(win,text="Zacni",command=life)
-button2.pack()
-
+my_frame=tk.Frame(win)
+my_frame.pack(pady=10)
+button1=tk.Button(my_frame,text="Nacitaj subor", command=open_file, width=15)
+button1.grid(row=0,column=0,padx=10)
+button2=tk.Button(my_frame,text="Zacni",command=life, width=15)
+button2.grid(row=0,column=1,padx=10)
 create_grid()
 create_dishes(height,width)
 sterilized(dish1)
@@ -147,4 +148,4 @@ canvas.bind("<Button-1>",add_cell)
 
 win.mainloop()
 
-#du, vymysli aby tlacidla boli vedla seba, pack zmenit na grid, nacitat teoriu "pack vs grid"
+#ako funguje grid sa da najst pekne na yt
